@@ -255,6 +255,7 @@
 
       const card = document.createElement("div");
       card.className = "chunk-card";
+      const hasProgress = cOk + cErr > 0;
       card.innerHTML = `
         <div class="chunk-top">
           <span class="chunk-title">Câu ${start} – ${end}</span>
@@ -265,10 +266,24 @@
           <div class="chunk-bar-err" style="width:${errPct}%"></div>
         </div>
         <div class="chunk-meta">
-          <span>Đúng: ${cOk}</span>
-          <span>Sai: ${cErr}</span>
+          <span>Đúng: ${cOk} • Sai: ${cErr}</span>
+          <button type="button" class="chunk-reset-btn" ${hasProgress ? "" : "disabled"} title="Xóa tiến độ phần này để làm lại">↺ Làm lại</button>
         </div>
       `;
+      card.querySelector(".chunk-reset-btn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!hasProgress) return;
+        if (confirm(`Bạn có chắc muốn đặt lại tiến độ Câu ${start} – ${end} để làm lại từ đầu?`)) {
+          for (let id = start; id <= end; id++) {
+            delete store.progress[id];
+            delete practice.sessionAnswers[id];
+            delete practice.revealed[id];
+          }
+          saveStore();
+          renderDashboard();
+          showToast(`Đã đặt lại tiến độ Câu ${start} – ${end}`);
+        }
+      });
       card.addEventListener("click", () => {
         practice.source = "range";
         practice.rangeStart = start;
