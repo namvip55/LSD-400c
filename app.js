@@ -438,14 +438,12 @@
       optWrap.appendChild(btn);
     });
 
-    // Explanation
+    // Actions
+    $("pExplanation").style.display = "none";
     if (locked) {
-      $("pExplanation").style.display = "block";
-      $("pExplanationText").textContent = q.explanation;
       $("pRevealBtn").style.display = "none";
       $("pRetryBtn").style.display = "inline-flex";
     } else {
-      $("pExplanation").style.display = "none";
       $("pRevealBtn").style.display = "inline-flex";
       $("pRetryBtn").style.display = "none";
     }
@@ -703,7 +701,7 @@
 
     if (r.score10 >= 8.5) $("resHeadline").textContent = "Xuất sắc! Bạn nắm bài rất chắc!";
     else if (r.score10 >= 7) $("resHeadline").textContent = "Khá tốt! Cố gắng ôn thêm các câu sai nhé.";
-    else if (r.score10 >= 5) $("resHeadline").textContent = "Đạt yêu cầu! Hãy xem lại giải thích bên dưới.";
+    else if (r.score10 >= 5) $("resHeadline").textContent = "Đạt yêu cầu! Hãy xem lại đáp án bên dưới.";
     else $("resHeadline").textContent = "Cần ôn tập thêm! Xem kỹ các câu làm sai nhé.";
 
     const wrap = $("examReviewList");
@@ -738,7 +736,6 @@
           ${badge}
         </div>
         <div class="browse-opts">${optsHtml}</div>
-        <div class="browse-exp"><strong>Giải thích:</strong> ${escapeHtml(q.explanation)}</div>
       `;
       wrap.appendChild(card);
     });
@@ -756,7 +753,7 @@
 
       if (qNorm) {
         const hay = normalizeVN(
-          `cau ${q.id} ${q.question} ${q.options.A} ${q.options.B} ${q.options.C} ${q.options.D} ${q.explanation}`
+          `cau ${q.id} ${q.question} ${q.options.A} ${q.options.B} ${q.options.C} ${q.options.D}`
         );
         if (!hay.includes(qNorm)) return false;
       }
@@ -798,7 +795,6 @@
           <button class="bookmark-btn ${bm ? "active" : ""}" data-bm="${q.id}">${bm ? "★" : "☆"}</button>
         </div>
         <div class="browse-opts">${optsHtml}</div>
-        ${browse.showAns ? `<div class="browse-exp"><strong>Giải thích:</strong> ${escapeHtml(q.explanation)}</div>` : ""}
       `;
 
       item.querySelector("[data-bm]").addEventListener("click", (e) => {
