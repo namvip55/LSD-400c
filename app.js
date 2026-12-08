@@ -163,9 +163,7 @@
     }
   }
 
-  function advancePracticeIfCorrect() {
-    const q = practice.list[practice.index];
-    if (!q || practice.sessionAnswers[q.id] !== q.answer) return false;
+  function advancePracticeNext() {
     clearAutoNext();
     practice.lastTapTime = 0;
     if (practice.index < practice.list.length - 1) {
@@ -180,6 +178,12 @@
     } else {
       showToast("Bạn đã hoàn thành câu cuối cùng!");
     }
+  }
+
+  function advancePracticeIfCorrect() {
+    const q = practice.list[practice.index];
+    if (!q || practice.sessionAnswers[q.id] !== q.answer) return false;
+    advancePracticeNext();
     return true;
   }
 
@@ -1057,9 +1061,9 @@
         if (e.key === "Enter") {
           const active = document.activeElement;
           if (active && active.tagName === "BUTTON" && !active.classList.contains("option-btn")) return;
-          if (practice.sessionAnswers[q.id] === q.answer) {
+          if (practice.sessionAnswers[q.id] || practice.revealed[q.id]) {
             e.preventDefault();
-            advancePracticeIfCorrect();
+            advancePracticeNext();
           }
         } else if (e.key === "ArrowLeft" && practice.index > 0) {
           clearAutoNext();
