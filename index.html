@@ -7,7 +7,28 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="app-shell">
+  <div id="keyGate" class="key-gate">
+    <div class="key-gate-card card">
+      <div class="brand-badge key-gate-badge">★</div>
+      <h2>Ôn tập Lịch sử Đảng</h2>
+      <p class="muted">Vui lòng nhập mã truy cập (Key) để vào hệ thống</p>
+      <form id="keyGateForm" class="key-gate-form">
+        <input
+          type="text"
+          id="keyInput"
+          placeholder="Nhập key (VD: LSD-XXXX-XXXX-XXXX)"
+          autocomplete="off"
+          autocapitalize="characters"
+          spellcheck="false"
+          required
+        />
+        <div class="key-error" id="keyError" role="alert"></div>
+        <button type="submit" class="btn btn-primary btn-lg" id="keySubmitBtn">Mở khóa</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="app-shell" id="appShell" style="display:none;">
     <header class="topbar">
       <div class="topbar-inner">
         <div class="brand" id="brandHome" role="button" tabindex="0">
@@ -26,6 +47,9 @@
         </nav>
 
         <div class="topbar-actions">
+          <button class="icon-btn" id="btnLockApp" title="Khóa / Đổi key" aria-label="Khóa hoặc đổi key">
+            <span>🔒</span>
+          </button>
           <button class="icon-btn" id="themeToggle" title="Đổi giao diện Sáng/Tối" aria-label="Đổi giao diện">
             <span id="themeIcon">🌙</span>
           </button>
@@ -388,7 +412,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="questions.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

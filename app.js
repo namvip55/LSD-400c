@@ -2,8 +2,12 @@
   "use strict";
 
   const STORAGE_KEY = "ontap_lsd_v1";
-  const QUESTIONS = window.QUESTIONS || [];
+  const AUTH_STORAGE_KEY = "ontap_lsd_token_v1";
+  const DEVICE_STORAGE_KEY = "ontap_lsd_device_v1";
+  let QUESTIONS = [];
   const LETTERS = ["A", "B", "C", "D"];
+  let appUnlocked = false;
+  let appInitialized = false;
 
   // ==================== STATE ====================
   function loadStore() {
@@ -1059,6 +1063,7 @@
 
     // Keyboard shortcuts
     document.addEventListener("keydown", (e) => {
+      if (!appUnlocked) return;
       if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
 
       if (e.key === "Escape") {
@@ -1128,8 +1133,145 @@
     });
   }
 
+  // ==================== ACCESS KEY GATE ====================
+  function getDeviceId() {
+    try {
+      let id = localStorage.getItem(DEVICE_STORAGE_KEY);
+      if (!id || id.length < 8) {
+        id = window.crypto?.randomUUID
+          ? window.crypto.randomUUID()
+          : `dev-${Date.now()}-${Math.random().toString(36).slice(2, 12)}`;
+        localStorage.setItem(DEVICE_STORAGE_KEY, id);
+      }
+      return id;
+    } catch (_) {
+      return `dev-${Date.now()}-${Math.random().toString(36).slice(2, 12)}`;
+    }
+  }
+
+  async function verifyWithServer(payload) {
+    const res = await fetch("/api/verify-key", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) {
+      throw new Error(data.error || "Không thể xác thực key.");
+    }
+    return data.token;
+  }
+
+  async function fetchQuestions(token, deviceId) {
+    const res = await fetch("/api/questions", {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "X-Device-Id": deviceId,
+      },
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok || !Array.isArray(data.questions)) {
+      throw new Error(data.error || "Không thể tải ngân hàng câu hỏi.");
+    }
+    QUESTIONS = data.questions;
+  }
+
+  function unlockApp() {
+    appUnlocked = true;
+    $("keyGate").style.display = "none";
+    $("appShell").style.display = "block";
+    if (!appInitialized) {
+      appInitialized = true;
+      bindEvents();
+      $("btnLockApp")?.addEventListener("click", lockApp);
+    }
+    renderDashboard();
+  }
+
+  function lockApp() {
+    if (exam.active && !confirm("Bạn đang trong bài thi thử. Khóa ứng dụng sẽ hủy bài thi hiện tại?")) {
+      return;
+    }
+    if (exam.active) {
+      clearInterval(exam.timerId);
+      exam.active = false;
+      $("examActive").style.display = "none";
+      $("examSetup").style.display = "block";
+    }
+    try {
+      localStorage.removeItem(AUTH_STORAGE_KEY);
+    } catch (_) {}
+    QUESTIONS = [];
+    appUnlocked = false;
+    closeAllDrawers();
+    clearAutoNext();
+    $("appShell").style.display = "none";
+    $("keyGate").style.display = "flex";
+    $("keyError").textContent = "";
+    $("keyInput").value = "";
+    $("keyInput").focus();
+  }
+
+  async function initAuthGate() {
+    const deviceId = getDeviceId();
+    let savedToken = "";
+    try {
+      savedToken = localStorage.getItem(AUTH_STORAGE_KEY) || "";
+    } catch (_) {}
+
+    if (savedToken) {
+      try {
+        const verifiedToken = await verifyWithServer({ token: savedToken, deviceId });
+        await fetchQuestions(verifiedToken, deviceId);
+        unlockApp();
+      } catch (_) {
+        try {
+          localStorage.removeItem(AUTH_STORAGE_KEY);
+        } catch (__) {}
+        $("keyGate").style.display = "flex";
+        $("appShell").style.display = "none";
+        $("keyInput")?.focus();
+      }
+    } else {
+      $("keyGate").style.display = "flex";
+      $("appShell").style.display = "none";
+      $("keyInput")?.focus();
+    }
+
+    $("keyGateForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const raw = $("keyInput").value.trim();
+      if (!raw) {
+        $("keyError").textContent = "Vui lòng nhập key.";
+        return;
+      }
+
+      const btn = $("keySubmitBtn");
+      const prevText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Đang xác thực...";
+      $("keyError").textContent = "";
+
+      try {
+        const token = await verifyWithServer({ key: raw, deviceId });
+        await fetchQuestions(token, deviceId);
+        try {
+          localStorage.setItem(AUTH_STORAGE_KEY, token);
+        } catch (_) {}
+        $("keyInput").value = "";
+        unlockApp();
+      } catch (err) {
+        $("keyError").textContent = err.message || "Key không hợp lệ.";
+        $("keyInput").select();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = prevText;
+      }
+    });
+  }
+
   // ==================== INIT ====================
   applyTheme(store.theme);
-  bindEvents();
-  renderDashboard();
+  initAuthGate();
 })();

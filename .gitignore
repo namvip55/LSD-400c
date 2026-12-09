@@ -1,0 +1,4 @@
+local_keys.txt
+.env.local
+.env
+__pycache__/
