@@ -1,0 +1,506 @@
+[
+  {
+    "id": 1001,
+    "shortLabel": "1",
+    "label": "Câu 38",
+    "group": "10 câu dễ nhầm",
+    "question": "Ai là Tổng Bí thư của Đảng trong giai đoạn từ 1936 – 1939?",
+    "options": {
+      "A": "Lê Hồng Phong",
+      "B": "Nguyễn Văn Cừ",
+      "C": "Trường Chinh",
+      "D": "Hà Huy Tập"
+    },
+    "answer": "D"
+  },
+  {
+    "id": 1002,
+    "shortLabel": "2",
+    "label": "Câu 46",
+    "group": "10 câu dễ nhầm",
+    "question": "Khái niệm kinh tế thị trường định hướng xã hội chủ nghĩa lần đầu tiên được Đảng đưa ra ở kỳ Đại hội Đảng nào?",
+    "options": {
+      "A": "Đại hội VI",
+      "B": "Đại hội VII",
+      "C": "Đại hội VIII",
+      "D": "Đại hội V"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 1003,
+    "shortLabel": "3",
+    "label": "Câu 75",
+    "group": "10 câu dễ nhầm",
+    "question": "Chủ trương “tiến nhanh, tiến mạnh, tiến vững chắc lên CNXH” được Đảng đưa ra ở Đại hội lần thứ mấy?",
+    "options": {
+      "A": "Đại hội III (1960)",
+      "B": "Đại hội II (1951)",
+      "C": "Đại hội I (1935)",
+      "D": "Đại hội IV (1976)"
+    },
+    "answer": "A"
+  },
+  {
+    "id": 1004,
+    "shortLabel": "4",
+    "label": "Câu 84",
+    "group": "10 câu dễ nhầm",
+    "question": "Đường lối chiến lược của Đảng Cộng sản Đông Dương trong giai đoạn 1930 – 1945, tập trung chủ yếu về những vấn đề nào?",
+    "options": {
+      "A": "Phát triển kinh tế, với chủ trương dân tộc độc lập, dân quyền tự do, dân sinh hạnh phúc",
+      "B": "Giành lại độc lập dân tộc và đi lên chủ nghĩa xã hội",
+      "C": "Thực hiện khẩu hiệu người cày có ruộng, chia đều ruộng đất cho người nông dân",
+      "D": "Đánh đuổi đế quốc giải quyết vấn đề dân tộc, và lật đổ chế độ phong kiến giải quyết vấn đề giai cấp"
+    },
+    "answer": "D"
+  },
+  {
+    "id": 1005,
+    "shortLabel": "5",
+    "label": "Câu 122",
+    "group": "10 câu dễ nhầm",
+    "question": "Chọn phương án trả lời đúng. Chủ trương xây dựng phát triển văn hoá và giải quyết các vấn đề xã hội thời kỳ 2011 - 2015, được Đảng xác định:",
+    "options": {
+      "A": "Xây dựng phát triển văn hoá con người Việt Nam đáp ứng nhu cầu phát triển bền vững đất nước",
+      "B": "Phát triển nông thôn mới gắn với nhu cầu phát triển kinh tế xã hội của đất nước",
+      "C": "Đổi mới căn bản toàn diện giáo dục và đào tạo đáp ứng nhu cầu của Việt Nam",
+      "D": "Phát triển khoa học và công nghệ phục vụ sự nghiệp công nghiệp hoá, hiện đại hoá"
+    },
+    "answer": "A"
+  },
+  {
+    "id": 1006,
+    "shortLabel": "6",
+    "label": "Câu 138",
+    "group": "10 câu dễ nhầm",
+    "question": "Hội nghị nào của Đảng quyết định mở cuộc Tổng tấn công và nổi dậy giải phóng Sài Gòn trước mùa mưa 1975?",
+    "options": {
+      "A": "Hội nghị Trung ương 23 (12/1974)",
+      "B": "Hội nghị Bộ Chính trị (3/1975)",
+      "C": "Hội nghị Trung ương 21 (7/1973)",
+      "D": "Hội nghị Bộ Chính trị (10/1974)"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 1007,
+    "shortLabel": "7",
+    "label": "Câu 166",
+    "group": "10 câu dễ nhầm",
+    "question": "Giai đoạn 1954 – 1957 miền Bắc tiến hành khôi phục kinh tế, trong đó trọng tâm là:",
+    "options": {
+      "A": "Xây dựng các nhà máy, xí nghiệp",
+      "B": "Phục hồi các nhà máy đã bị tàn phá bởi chiến tranh",
+      "C": "Tiến hành tăng gia sản xuất",
+      "D": "Cải cách ruộng đất"
+    },
+    "answer": "D"
+  },
+  {
+    "id": 1008,
+    "shortLabel": "8",
+    "label": "Câu 211",
+    "group": "10 câu dễ nhầm",
+    "question": "Phương châm: “Việt Nam muốn là bạn với tất cả các nước trong cộng đồng thế giới phấn đấu vì hòa bình, độc lập và phát triển”, được Đảng đưa ra tại Đại hội nào?",
+    "options": {
+      "A": "Đại hội VIII (1996)",
+      "B": "Đại hội VII (1991)",
+      "C": "Đại hội IX (2001)",
+      "D": "Đại hội VI (1986)"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 1009,
+    "shortLabel": "9",
+    "label": "Câu 239",
+    "group": "10 câu dễ nhầm",
+    "question": "Vai trò quyết định nhất của hậu phương Miền Bắc trong cuộc kháng chiến chống đế quốc Mỹ được thể hiện:",
+    "options": {
+      "A": "Trực tiếp tiến hành cuộc cách mạng, làm hậu phương cho miền Nam",
+      "B": "Cơ quan đầu não, bộ chỉ huy ở đó và là hậu phương cho cả 2 miền",
+      "C": "Là hậu phương chiến lược, trực tiếp chiến đấu cùng miền Nam",
+      "D": "Củng cố xây dựng lực lượng để viện trợ cho miền Nam"
+    },
+    "answer": "D"
+  },
+  {
+    "id": 1010,
+    "shortLabel": "10",
+    "label": "Câu 347",
+    "group": "10 câu dễ nhầm",
+    "question": "Nhằm đẩy mạnh thực hiện khẩu hiệu “người cày có ruộng”, tháng 11/1953 Hội nghị Ban Chấp hành Trung ương lần thứ 5 đã thông qua văn kiện nào?",
+    "options": {
+      "A": "Cương lĩnh ruộng đất",
+      "B": "Cương lĩnh chính trị",
+      "C": "Chỉ thị giảm tức",
+      "D": "Tình hình trước mắt và nhiệm vụ cải cách ruộng đất"
+    },
+    "answer": "A"
+  },
+  {
+    "id": 1011,
+    "shortLabel": "11",
+    "label": "334 #92",
+    "group": "5 câu riêng bộ 334",
+    "question": "Chọn phương án trả lời không chính xác. Là văn bản xác định đường lối, chủ trương, định hướng cho sự phát triển của đất nước trong khoảng thời kỳ nhất định thì được gọi là:",
+    "options": {
+      "A": "Cương lĩnh",
+      "B": "Luận cương",
+      "C": "Chính cương",
+      "D": "Sách lược"
+    },
+    "answer": "D"
+  },
+  {
+    "id": 1012,
+    "shortLabel": "12",
+    "label": "334 #168",
+    "group": "5 câu riêng bộ 334",
+    "question": "“Xẻ dọc Trường Sơn đi cứu nước / Mà lòng phơi phới dậy tương lai” Là câu thơ nói về giai đoạn nào của đất nước?",
+    "options": {
+      "A": "Kháng chiến chống Pháp",
+      "B": "Chiến tranh biên giới phía Tây Nam",
+      "C": "Kháng chiến chống đế quốc Mỹ",
+      "D": "Chiến tranh biên giới phía Bắc"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 1013,
+    "shortLabel": "13",
+    "label": "334 #218",
+    "group": "5 câu riêng bộ 334",
+    "question": "Chọn phương án trả lời chưa chính xác. Nguyên nhân nào khiến Pháp và Tưởng bắt tay nhau và ký bản hiệp ước Hoa - Pháp (28/2/1946):",
+    "options": {
+      "A": "Tưởng muốn rút quân về nước để đối phó với nội chiến trong nước",
+      "B": "Pháp muốn kéo quân ra Bắc thay thế 20 vạn quân Tưởng",
+      "C": "Pháp muốn kết thúc chiến tranh một cách nhanh chóng",
+      "D": "Pháp và Tưởng đang cần hợp tác để đối phó với 1 kẻ thù chung"
+    },
+    "answer": "D"
+  },
+  {
+    "id": 1014,
+    "shortLabel": "14",
+    "label": "334 #306",
+    "group": "5 câu riêng bộ 334",
+    "question": "Chọn phương án trả lời đúng. Một trong những yếu tố thể hiện sự sáng tạo khi vận dụng quan điểm của học thuyết Mác – Lênin của Nguyễn Ái Quốc là:",
+    "options": {
+      "A": "Luôn khẳng định giai cấp vô sản nước ta đã trưởng thành và đủ sức lãnh đạo cách mạng.",
+      "B": "Thắng lợi của cách mạng tháng Tám 1945 là kết quả tất yếu của cuộc đấu tranh dân tộc và đấu tranh giai cấp ở Việt Nam.",
+      "C": "Sự ra đời của Đảng Cộng sản Việt Nam là sản phẩm của sự kết hợp chủ nghĩa Mác - Lênin với phong trào công nhân và phong trào yêu nước",
+      "D": "Khẳng định thắng lợi của cách mạng Việt Nam thể hiện ý chí, sức mạnh đoàn kết của một dân tộc luôn khát khao độc lập"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 1015,
+    "shortLabel": "15",
+    "label": "334 #325",
+    "group": "5 câu riêng bộ 334",
+    "question": "Bổ sung những cụm từ còn thiếu. Đại hội XI (2011) của Đảng định hướng: \"Phát triển kinh tế là nhiệm vụ ……, thực hiện công nghiệp hóa, hiện đại hóa đất nước gắn với phát triển .….. bảo vệ tài nguyên môi trường\"",
+    "options": {
+      "A": "trọng tâm/ kinh tế hàng hoá",
+      "B": "trung tâm/ kinh tế tri thức",
+      "C": "chính/ kinh tế nhiều thành phần",
+      "D": "trọng điểm/ kinh tế thị trường định hướng XHCN"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 1016,
+    "shortLabel": "16",
+    "label": "Nhận diện 1",
+    "group": "Hội nghị / Nghị quyết",
+    "question": "Văn kiện nào xác định: “Tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản”?",
+    "options": {
+      "A": "Luận cương chính trị (10/1930)",
+      "B": "Cương lĩnh chính trị đầu tiên (2/1930)",
+      "C": "Nghị quyết Đại hội I (3/1935)",
+      "D": "Chính cương Đảng Lao động (2/1951)"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 1017,
+    "shortLabel": "17",
+    "label": "Nhận diện 2",
+    "group": "Hội nghị / Nghị quyết",
+    "question": "Văn kiện nào đổi tên Đảng thành Đảng Cộng sản Đông Dương và còn nặng về đấu tranh giai cấp, chưa thấy rõ mâu thuẫn dân tộc?",
+    "options": {
+      "A": "Cương lĩnh chính trị đầu tiên (2/1930)",
+      "B": "Luận cương chính trị (10/1930)",
+      "C": "Hội nghị Trung ương 7/1936",
+      "D": "Hội nghị Trung ương 11/1939"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 1018,
+    "shortLabel": "18",
+    "label": "Nhận diện 3",
+    "group": "Hội nghị / Nghị quyết",
+    "question": "Hội nghị nào chủ trương chuyển sang đấu tranh công khai, hợp pháp đòi tự do, dân sinh, dân chủ, cơm áo, hòa bình?",
+    "options": {
+      "A": "Hội nghị Trung ương 7/1936",
+      "B": "Hội nghị Trung ương 11/1939",
+      "C": "Hội nghị Trung ương 11/1940",
+      "D": "Hội nghị Trung ương 05/1941"
+    },
+    "answer": "A"
+  },
+  {
+    "id": 1019,
+    "shortLabel": "19",
+    "label": "Nhận diện 4",
+    "group": "Hội nghị / Nghị quyết",
+    "question": "Hội nghị nào đánh dấu bước chuyển hướng quan trọng, quyết định tạm gác khẩu hiệu cách mạng ruộng đất?",
+    "options": {
+      "A": "Hội nghị Trung ương 7/1936",
+      "B": "Hội nghị Trung ương 11/1939",
+      "C": "Hội nghị Trung ương 11/1940",
+      "D": "Hội nghị Trung ương 05/1941"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 1020,
+    "shortLabel": "20",
+    "label": "Nhận diện 5",
+    "group": "Hội nghị / Nghị quyết",
+    "question": "Hội nghị nào xác định kẻ thù trước mắt là Pháp - Nhật và quyết định giữ lại bộ phận lực lượng ở Bắc Sơn, Nam Kỳ?",
+    "options": {
+      "A": "Hội nghị Trung ương 11/1939",
+      "B": "Hội nghị Trung ương 11/1940",
+      "C": "Hội nghị Trung ương 05/1941",
+      "D": "Chỉ thị 12/3/1945"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 1021,
+    "shortLabel": "21",
+    "label": "Nhận diện 6",
+    "group": "Hội nghị / Nghị quyết",
+    "question": "Hội nghị nào hoàn chỉnh chuyển hướng chỉ đạo chiến lược, giải quyết vấn đề dân tộc trong khuôn khổ từng nước Đông Dương?",
+    "options": {
+      "A": "Hội nghị Trung ương 11/1939",
+      "B": "Hội nghị Trung ương 11/1940",
+      "C": "Hội nghị Trung ương 05/1941",
+      "D": "Hội nghị toàn quốc 8/1945"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 1022,
+    "shortLabel": "22",
+    "label": "Nhận diện 7",
+    "group": "Hội nghị / Nghị quyết",
+    "question": "Văn kiện nào xác định kẻ thù chính duy nhất lúc bấy giờ là phát xít Nhật và phát động cao trào kháng Nhật cứu nước?",
+    "options": {
+      "A": "Hội nghị Trung ương 05/1941",
+      "B": "Chỉ thị 'Nhật, Pháp bắn nhau và hành động của chúng ta' (12/3/1945)",
+      "C": "Hội nghị Trung ương 11/1940",
+      "D": "Quân lệnh số 1 (8/1945)"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 1023,
+    "shortLabel": "23",
+    "label": "Nhận diện 8",
+    "group": "Hội nghị / Nghị quyết",
+    "question": "Nghị quyết nào khẳng định con đường cách mạng miền Nam phải sử dụng bạo lực cách mạng, mở đường cho phong trào Đồng khởi?",
+    "options": {
+      "A": "Nghị quyết Trung ương 15 (1/1959)",
+      "B": "Nghị quyết Trung ương 21 (7/1973)",
+      "C": "Nghị quyết Đại hội III (9/1960)",
+      "D": "Hội nghị Bộ Chính trị (3/1975)"
+    },
+    "answer": "A"
+  },
+  {
+    "id": 1024,
+    "shortLabel": "24",
+    "label": "Câu 7",
+    "group": "Đại hội Đảng",
+    "question": "Được đánh giá \"vẫn chưa đề ra một chủ trương chiến lược phù hợp với thực tiễn cách mạng Việt Nam\", đó là Nghị quyết nào?",
+    "options": {
+      "A": "Nghị quyết Đại hội I (1935)",
+      "B": "Nghị quyết tháng 7/1936",
+      "C": "Luận cương tháng 10/1930",
+      "D": "Nghị quyết tháng 11/1939"
+    },
+    "answer": "A"
+  },
+  {
+    "id": 1025,
+    "shortLabel": "25",
+    "label": "Câu 294",
+    "group": "Đại hội Đảng",
+    "question": "“Đại hội này là Đại hội xây dựng chủ nghĩa xã hội ở miền Bắc và đấu tranh hòa bình thống nhất nước nhà” là nội dung của Đại hội đại biểu lần thứ mấy của Đảng?",
+    "options": {
+      "A": "Đại hội III (1960)",
+      "B": "Đại hội IV (1976)",
+      "C": "Đại hội V (1982)",
+      "D": "Đại hội VI (1986)"
+    },
+    "answer": "A"
+  },
+  {
+    "id": 1026,
+    "shortLabel": "26",
+    "label": "Câu 78",
+    "group": "Đại hội Đảng",
+    "question": "Được đánh giá là Đại hội khởi xướng đường lối đổi mới toàn diện, đánh dấu bước ngoặc phát triển mới trong thời kỳ quá độ lên chủ nghĩa xã hội, đó là kỳ Đại hội lần thứ mấy của Đảng?",
+    "options": {
+      "A": "Đại hội lần thứ IV (1976)",
+      "B": "Đại hội lần thứ III (1960)",
+      "C": "Đại hội lần thứ V (1982)",
+      "D": "Đại hội lần thứ VI (1986)"
+    },
+    "answer": "D"
+  },
+  {
+    "id": 1027,
+    "shortLabel": "27",
+    "label": "Câu 133",
+    "group": "Đại hội Đảng",
+    "question": "Đại hội nào của Đảng đã nghiêm khắc chỉ ra những sai lầm trong nhận thức và chủ trương công nghiệp hóa thời kỳ trước đổi mới?",
+    "options": {
+      "A": "Đại hội lần thứ IV (1976)",
+      "B": "Đại hội lần thứ VI (1986)",
+      "C": "Đại hội lần thứ III (1960)",
+      "D": "Đại hội lần thứ V (1982)"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 1028,
+    "shortLabel": "28",
+    "label": "Câu 228",
+    "group": "Đại hội Đảng",
+    "question": "Tinh thần “nhìn thẳng vào sự thật, đánh giá đúng sự thật, nói rõ sự thật” được nêu ra tại kỳ Đại hội Đảng nào?",
+    "options": {
+      "A": "Đại hội lần thứ III (1960)",
+      "B": "Đại hội lần thứ V (1982)",
+      "C": "Đại hội lần thứ IV (1976)",
+      "D": "Đại hội lần thứ VI (1986)"
+    },
+    "answer": "D"
+  },
+  {
+    "id": 1029,
+    "shortLabel": "29",
+    "label": "Câu 207",
+    "group": "Đại hội Đảng",
+    "question": "Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên chủ nghĩa xã hội được Đảng thông qua tại Đại hội nào?",
+    "options": {
+      "A": "Đại hội VIII (1996)",
+      "B": "Đại hội IX (2001)",
+      "C": "Đại hội VII (1991)",
+      "D": "Đại hội VI (1986)"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 1030,
+    "shortLabel": "30",
+    "label": "Câu 349",
+    "group": "Đại hội Đảng",
+    "question": "Nội dung: “Đảng Cộng sản Việt Nam là sản phẩm của sự kết hợp chủ nghĩa Mác-Lênin với phong trào công nhân và phong trào yêu nước của nhân dân Việt Nam”, được khẳng định tại:",
+    "options": {
+      "A": "Đại hội VII (1991)",
+      "B": "Đại hội VI (1986)",
+      "C": "Đại hội VIII (1996)",
+      "D": "Đại hội IX (2001)"
+    },
+    "answer": "A"
+  },
+  {
+    "id": 1031,
+    "shortLabel": "31",
+    "label": "Câu 58",
+    "group": "Đại hội Đảng",
+    "question": "Đặc trưng tổng quát về mục tiêu xây dựng chủ nghĩa xã hội ở Việt Nam là: “Dân giàu, nước mạnh, xã hội công bằng, văn minh” được bổ sung ở kỳ Đại hội Đảng lần thứ mấy?",
+    "options": {
+      "A": "Đại hội lần thứ VIII (1996)",
+      "B": "Đại hội lần thứ VI (1986)",
+      "C": "Đại hội lần thứ V (1982)",
+      "D": "Đại hội lần thứ VII (1991)"
+    },
+    "answer": "A"
+  },
+  {
+    "id": 1032,
+    "shortLabel": "32",
+    "label": "Câu 86",
+    "group": "Đại hội Đảng",
+    "question": "Đại hội nào của Đảng đã thông qua văn kiện: “Chiến lược phát triển kinh tế xã hội 2001-2010”?",
+    "options": {
+      "A": "Đại hội VIII (1996)",
+      "B": "Đại hội IX (2001)",
+      "C": "Đại hội VI (1986)",
+      "D": "Đại hội VII (1991)"
+    },
+    "answer": "B"
+  },
+  {
+    "id": 1033,
+    "shortLabel": "33",
+    "label": "Câu 164",
+    "group": "Đại hội Đảng",
+    "question": "Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên chủ nghĩa xã hội (bổ sung và phát triển) được đưa ra tại Đại hội lần thứ mấy của Đảng?",
+    "options": {
+      "A": "Đại hội VIII (1996)",
+      "B": "Đại hội VII (1991)",
+      "C": "Đại hội XI (2011)",
+      "D": "Đại hội VI (1986)"
+    },
+    "answer": "C"
+  },
+  {
+    "id": 1034,
+    "shortLabel": "34",
+    "label": "Câu 296",
+    "group": "Đại hội Đảng",
+    "question": "Đại hội nào của Đảng đề ra phương châm: “Việt Nam là bạn, là đối tác tin cậy và thành viên có trách nhiệm trong cộng đồng quốc tế”?",
+    "options": {
+      "A": "Đại hội VI (1986)",
+      "B": "Đại hội VIII (1996)",
+      "C": "Đại hội VII (1991)",
+      "D": "Đại hội XI (2011)"
+    },
+    "answer": "D"
+  },
+  {
+    "id": 1035,
+    "shortLabel": "35",
+    "label": "Câu 23",
+    "group": "Đại hội Đảng",
+    "question": "Xuất phát từ bài học kinh nghiệm trong giai đoạn 2011 – 2015, Đảng nhận định cần “Nhìn thẳng vào sự thật, đánh giá đúng sự thật, nói rõ sự thật, bám sát thực tiễn đất nước và thế giới”. Kinh nghiệm này được đưa ra từ Đại hội nào của Đảng?",
+    "options": {
+      "A": "Đại hội lần thứ X",
+      "B": "Đại hội lần thứ VIII",
+      "C": "Đại hội lần thứ XI",
+      "D": "Đại hội lần thứ XII"
+    },
+    "answer": "D"
+  },
+  {
+    "id": 1036,
+    "shortLabel": "36",
+    "label": "Câu 197",
+    "group": "Đại hội Đảng",
+    "question": "Đại hội nào của Đảng được đánh giá là “Đại hội đoàn kết - dân chủ - kỷ cương - đổi mới”?",
+    "options": {
+      "A": "Đại hội lần thứ XII",
+      "B": "Đại hội lần thứ VIII",
+      "C": "Đại hội lần thứ X",
+      "D": "Đại hội lần thứ V"
+    },
+    "answer": "A"
+  }
+]

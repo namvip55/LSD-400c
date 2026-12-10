@@ -5,6 +5,7 @@
   const AUTH_STORAGE_KEY = "ontap_lsd_token_v1";
   const DEVICE_STORAGE_KEY = "ontap_lsd_device_v1";
   let QUESTIONS = [];
+  let FORGETTABLE_QUESTIONS = [];
   const LETTERS = ["A", "B", "C", "D"];
   let appUnlocked = false;
   let appInitialized = false;
@@ -332,6 +333,8 @@
     let items = [];
     if (practice.source === "all") {
       items = QUESTIONS.slice();
+    } else if (practice.source === "forgettable") {
+      items = FORGETTABLE_QUESTIONS.slice();
     } else if (practice.source === "unanswered") {
       items = QUESTIONS.filter((q) => !store.progress[q.id]);
     } else if (practice.source === "wrong") {
@@ -384,7 +387,7 @@
     const isRevealed = Boolean(practice.revealed[q.id]);
     const locked = Boolean(chosen || isRevealed);
 
-    $("pQNumber").textContent = `Câu ${q.id}`;
+    $("pQNumber").textContent = q.label ? q.label : `Câu ${q.id}`;
     $("pQProgress").textContent = `${practice.index + 1} / ${practice.list.length}`;
     $("pQText").textContent = q.question;
 
@@ -497,8 +500,8 @@
       if (st === "correct") cell.classList.add("correct");
       else if (st === "wrong") cell.classList.add("wrong");
       if (isBookmarked(q.id)) cell.classList.add("bookmarked");
-      cell.textContent = q.id;
-      cell.title = `Câu ${q.id}`;
+      cell.textContent = q.shortLabel || q.id;
+      cell.title = q.label ? q.label : `Câu ${q.id}`;
       cell.addEventListener("click", () => {
         clearAutoNext();
         practice.index = idx;
@@ -524,7 +527,9 @@
     const shuffleOpts = $("examShuffleOpts").checked;
 
     let pool = QUESTIONS.slice();
-    if (poolType === "wrong") {
+    if (poolType === "forgettable") {
+      pool = FORGETTABLE_QUESTIONS.slice();
+    } else if (poolType === "wrong") {
       const wrongQs = QUESTIONS.filter((q) => store.progress[q.id]?.status === "wrong");
       if (wrongQs.length >= count) {
         pool = wrongQs;
@@ -584,7 +589,7 @@
     const chosen = exam.answers[exam.index];
 
     $("eQBadge").textContent = `Câu ${exam.index + 1} / ${exam.items.length}`;
-    $("eOrigId").textContent = `(Ngân hàng: Câu ${q.id})`;
+    $("eOrigId").textContent = q.label ? `(${q.label})` : `(Ngân hàng: Câu ${q.id})`;
     $("eQText").textContent = q.question;
 
     const isFlagged = exam.flags.has(exam.index);
@@ -873,6 +878,14 @@
       switchView("exam");
     });
 
+    $("btnQuickForgettable")?.addEventListener("click", () => {
+      practice.source = "forgettable";
+      $("practiceSource").value = "forgettable";
+      $("practiceRangeWrap").style.display = "none";
+      buildPracticeList(true);
+      switchView("practice");
+    });
+
     $("btnStudyWrong").addEventListener("click", () => {
       practice.source = "wrong";
       $("practiceSource").value = "wrong";
@@ -991,6 +1004,11 @@
     });
 
     $("btnStartExam").addEventListener("click", startExam);
+    $("examPool")?.addEventListener("change", (e) => {
+      if (e.target.value === "forgettable") {
+        $("examCount").value = FORGETTABLE_QUESTIONS.length || 36;
+      }
+    });
     $("btnSubmitExam").addEventListener("click", () => submitExam(false));
     $("btnCancelExam").addEventListener("click", () => {
       if (confirm("Thoát bài thi hiện tại? Kết quả sẽ không được lưu.")) {
@@ -1175,6 +1193,7 @@
       throw new Error(data.error || "Không thể tải ngân hàng câu hỏi.");
     }
     QUESTIONS = data.questions;
+    FORGETTABLE_QUESTIONS = Array.isArray(data.forgettableQuestions) ? data.forgettableQuestions : [];
   }
 
   function unlockApp() {
@@ -1203,6 +1222,7 @@
       localStorage.removeItem(AUTH_STORAGE_KEY);
     } catch (_) {}
     QUESTIONS = [];
+    FORGETTABLE_QUESTIONS = [];
     appUnlocked = false;
     closeAllDrawers();
     clearAutoNext();

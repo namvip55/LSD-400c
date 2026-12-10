@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Bài kiểm tra trọng tâm - Lịch sử Đảng</title>
+  <style>
+    :root {
+      --bg: #f6f5f2;
+      --surface: #ffffff;
+      --surface-alt: #f0eee9;
+      --border: #e3dfd7;
+      --text: #1c1917;
+      --text-muted: #64605a;
+      --primary: #b91c1c;
+      --primary-hover: #991b1b;
+      --primary-soft: #fef2f2;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --accent: #d97706;
+      --accent-soft: #fffbeb;
+      --shadow: 0 2px 10px rgba(28, 25, 23, 0.06);
+      --radius: 14px;
+    }
+    [data-theme="dark"] {
+      --bg: #121212;
+      --surface: #1c1c1e;
+      --surface-alt: #262629;
+      --border: #323236;
+      --text: #f3f2ef;
+      --text-muted: #a1a1aa;
+      --primary: #ef4444;
+      --primary-hover: #dc2626;
+      --primary-soft: rgba(239, 68, 68, 0.14);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.15);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0.7rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.65rem; }
+    .badge {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #b91c1c, #dc2626);
+      color: #fde047; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand h1 { font-size: 1rem; line-height: 1.2; }
+    .brand p { font-size: 0.78rem; color: var(--text-muted); }
+    .actions-top { display: flex; align-items: center; gap: 0.5rem; }
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-alt);
+      color: var(--text); cursor: pointer; font-size: 1rem;
+      touch-action: manipulation;
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 1.15rem 0.9rem 3rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.25rem;
+    }
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 0.65rem;
+      margin-bottom: 1rem; padding: 0.85rem 1rem;
+    }
+    .toolbar-left, .toolbar-right {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;
+    }
+    .pill {
+      display: inline-block; font-size: 0.78rem; font-weight: 700;
+      padding: 0.22rem 0.6rem; border-radius: 999px;
+      background: var(--primary-soft); color: var(--primary);
+    }
+    .toggle-chip {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.84rem; padding: 0.32rem 0.6rem;
+      border-radius: 8px; background: var(--surface-alt);
+      border: 1px solid var(--border); cursor: pointer; user-select: none;
+    }
+    .toggle-chip input { accent-color: var(--primary); }
+    .q-card { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    .q-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.6rem; margin-bottom: 0.85rem; flex-wrap: wrap;
+    }
+    .q-num {
+      background: var(--primary); color: #fff;
+      font-weight: 700; font-size: 0.84rem;
+      padding: 0.25rem 0.65rem; border-radius: 8px;
+    }
+    .q-tag {
+      font-size: 0.78rem; font-weight: 600;
+      color: var(--text-muted); background: var(--surface-alt);
+      padding: 0.2rem 0.55rem; border-radius: 999px;
+    }
+    .q-text {
+      font-size: 1.08rem; font-weight: 600;
+      margin-bottom: 1.1rem; line-height: 1.5;
+    }
+    .opts { display: flex; flex-direction: column; gap: 0.65rem; }
+    .opt-btn {
+      width: 100%; text-align: left; background: var(--surface);
+      color: var(--text); border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 0.8rem 0.95rem;
+      cursor: pointer; display: flex; align-items: flex-start; gap: 0.75rem;
+      font-size: 0.95rem; line-height: 1.45; min-height: 48px;
+      transition: all 0.14s ease; touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .opt-btn:hover:not(.locked) { border-color: var(--primary); background: var(--primary-soft); }
+    .opt-letter {
+      width: 27px; height: 27px; border-radius: 8px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.84rem; flex-shrink: 0;
+    }
+    .opt-btn.correct { border-color: var(--success); background: var(--success-soft); }
+    .opt-btn.correct .opt-letter { background: var(--success); color: #fff; border-color: var(--success); }
+    .opt-btn.wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .opt-btn.wrong .opt-letter { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .opt-btn.locked { cursor: default; }
+    .note-box {
+      margin-top: 0.95rem; padding: 0.75rem 0.95rem;
+      border-radius: 10px; background: var(--accent-soft);
+      border-left: 4px solid var(--accent); font-size: 0.88rem;
+      display: none;
+    }
+    .q-foot {
+      margin-top: 1.15rem; padding-top: 0.95rem;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.6rem; flex-wrap: wrap;
+    }
+    .btn {
+      border: 1px solid transparent; border-radius: 10px;
+      padding: 0.58rem 1rem; font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; touch-action: manipulation;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-secondary { background: var(--surface-alt); color: var(--text); border-color: var(--border); }
+    .btn-sm { padding: 0.36rem 0.7rem; font-size: 0.82rem; }
+    .hint {
+      margin-top: 0.8rem; font-size: 0.78rem;
+      color: var(--text-muted); text-align: center;
+    }
+    .hint-mobile { display: none; }
+    .dots {
+      display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 1rem;
+    }
+    .dot-btn {
+      min-width: 32px; height: 30px; padding: 0 0.4rem;
+      border-radius: 7px; border: 1px solid var(--border);
+      background: var(--surface-alt); color: var(--text);
+      font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    }
+    .dot-btn.current { outline: 2px solid var(--primary); outline-offset: 1px; }
+    .dot-btn.ok { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+    .dot-btn.err { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+    .summary {
+      text-align: center; display: none;
+    }
+    .summary h2 { font-size: 1.4rem; margin-bottom: 0.4rem; }
+    .score-big {
+      font-size: 2.6rem; font-weight: 800; color: var(--primary);
+      margin: 0.5rem 0;
+    }
+    @media (max-width: 640px) {
+      .brand p { display: none; }
+      .hint-desktop { display: none; }
+      .hint-mobile { display: block; }
+      .q-foot .btn { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="badge">★</div>
+        <div>
+          <h1>Kiểm tra trọng tâm (36 câu)</h1>
+          <p>Dựa trên tong_hop_on_tap.md • Câu 38 chọn Hà Huy Tập</p>
+        </div>
+      </div>
+      <div class="actions-top">
+        <button class="icon-btn" id="themeBtn" title="Đổi giao diện">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="card toolbar">
+      <div class="toolbar-left">
+        <span class="pill" id="scorePill">Đúng: 0 / 0</span>
+        <span class="q-tag" id="progressTag">Câu 1 / 36</span>
+      </div>
+      <div class="toolbar-right">
+        <label class="toggle-chip">
+          <input type="checkbox" id="optShuffleQ" />
+          <span>Trộn câu</span>
+        </label>
+        <label class="toggle-chip">
+          <input type="checkbox" id="optShuffleA" checked />
+          <span>Trộn đáp án</span>
+        </label>
+        <button class="btn btn-secondary btn-sm" id="btnRetryWrong" style="display:none;">Ôn câu sai</button>
+        <button class="btn btn-secondary btn-sm" id="btnRestart">Làm lại tất cả</button>
+      </div>
+    </div>
+
+    <div class="card q-card" id="qCard">
+      <div class="q-head">
+        <span class="q-num" id="qBadge">Câu 1</span>
+        <span class="q-tag" id="qGroup"></span>
+      </div>
+      <div class="q-text" id="qText"></div>
+      <div class="opts" id="qOpts"></div>
+      <div class="note-box" id="qNote"></div>
+      <div class="q-foot">
+        <button class="btn btn-secondary" id="prevBtn">← Câu trước</button>
+        <button class="btn btn-primary" id="nextBtn">Câu tiếp →</button>
+      </div>
+      <div class="hint hint-desktop">Phím tắt: <b>A–D</b> / <b>1–4</b> chọn đáp án • <b>Enter</b> sang câu tiếp (sau khi trả lời) • <b>←/→</b> chuyển câu</div>
+      <div class="hint hint-mobile">Chạm 2 lần vào thẻ câu hỏi khi trả lời đúng để sang câu tiếp</div>
+    </div>
+
+    <div class="card summary" id="summaryCard">
+      <h2>Hoàn thành bài kiểm tra!</h2>
+      <div class="score-big" id="finalScore">0 / 36</div>
+      <p id="finalMsg" style="color:var(--text-muted); margin-bottom:1rem;"></p>
+      <div style="display:flex; gap:0.6rem; justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn-primary" id="sumRetryWrong" style="display:none;">Làm lại các câu sai</button>
+        <button class="btn btn-secondary" id="sumRestart">Làm lại toàn bộ 36 câu</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:1rem; padding:0.9rem;">
+      <div style="font-size:0.84rem; font-weight:700; margin-bottom:0.5rem;">Danh sách câu</div>
+      <div class="dots" id="dotsGrid"></div>
+    </div>
+  </main>
+
+  <script>
+    const RAW_QUESTIONS = [
+      // === PHẦN 1: 10 CÂU KHÁC ĐÁP ÁN (ĐÃ CHUẨN HÓA, CÂU 38 = HÀ HUY TẬP) ===
+      {
+        id: "Câu 38",
+        group: "10 câu dễ nhầm",
+        question: "Ai là Tổng Bí thư của Đảng trong giai đoạn từ 1936 – 1939?",
+        options: { A: "Lê Hồng Phong", B: "Nguyễn Văn Cừ", C: "Trường Chinh", D: "Hà Huy Tập" },
+        answer: "D",
+        note: "Theo yêu cầu đề này: chọn Hà Huy Tập (Tổng Bí thư 8/1936 – 3/1938)."
+      },
+      {
+        id: "Câu 46",
+        group: "10 câu dễ nhầm",
+        question: "Khái niệm kinh tế thị trường định hướng xã hội chủ nghĩa lần đầu tiên được Đảng đưa ra ở kỳ Đại hội Đảng nào?",
+        options: { A: "Đại hội VI", B: "Đại hội VII", C: "Đại hội VIII", D: "Đại hội V" },
+        answer: "B",
+        note: "Chuẩn giáo trình là Đại hội IX (2001); trong 4 đáp án đề thi cũ không có IX thì chọn Đại hội VII (mốc đầu tiên đề cập 'theo định hướng XHCN')."
+      },
+      {
+        id: "Câu 75",
+        group: "10 câu dễ nhầm",
+        question: "Chủ trương “tiến nhanh, tiến mạnh, tiến vững chắc lên CNXH” được Đảng đưa ra ở Đại hội lần thứ mấy?",
+        options: { A: "Đại hội III (1960)", B: "Đại hội II (1951)", C: "Đại hội I (1935)", D: "Đại hội IV (1976)" },
+        answer: "A",
+        note: "Keyword Đại hội III (1960): miền Bắc quyết định nhất, tiến nhanh tiến mạnh."
+      },
+      {
+        id: "Câu 84",
+        group: "10 câu dễ nhầm",
+        question: "Đường lối chiến lược của Đảng Cộng sản Đông Dương trong giai đoạn 1930 – 1945, tập trung chủ yếu về những vấn đề nào?",
+        options: {
+          A: "Phát triển kinh tế, với chủ trương dân tộc độc lập, dân quyền tự do, dân sinh hạnh phúc",
+          B: "Giành lại độc lập dân tộc và đi lên chủ nghĩa xã hội",
+          C: "Thực hiện khẩu hiệu người cày có ruộng, chia đều ruộng đất cho người nông dân",
+          D: "Đánh đuổi đế quốc giải quyết vấn đề dân tộc, và lật đổ chế độ phong kiến giải quyết vấn đề giai cấp"
+        },
+        answer: "D",
+        note: "Hai nhiệm vụ chiến lược của cách mạng tư sản dân quyền 1930–1945: dân tộc (chống đế quốc) và giai cấp (chống phong kiến)."
+      },
+      {
+        id: "Câu 122",
+        group: "10 câu dễ nhầm",
+        question: "Chọn phương án trả lời đúng. Chủ trương xây dựng phát triển văn hoá và giải quyết các vấn đề xã hội thời kỳ 2011 - 2015, được Đảng xác định:",
+        options: {
+          A: "Xây dựng phát triển văn hoá con người Việt Nam đáp ứng nhu cầu phát triển bền vững đất nước",
+          B: "Phát triển nông thôn mới gắn với nhu cầu phát triển kinh tế xã hội của đất nước",
+          C: "Đổi mới căn bản toàn diện giáo dục và đào tạo đáp ứng nhu cầu của Việt Nam",
+          D: "Phát triển khoa học và công nghệ phục vụ sự nghiệp công nghiệp hoá, hiện đại hoá"
+        },
+        answer: "A",
+        note: "Khớp Nghị quyết TW 9 khóa XI (2014): phát triển văn hóa, con người Việt Nam bền vững."
+      },
+      {
+        id: "Câu 138",
+        group: "10 câu dễ nhầm",
+        question: "Hội nghị nào của Đảng quyết định mở cuộc Tổng tấn công và nổi dậy giải phóng Sài Gòn trước mùa mưa 1975?",
+        options: {
+          A: "Hội nghị Trung ương 23 (12/1974)",
+          B: "Hội nghị Bộ Chính trị (3/1975)",
+          C: "Hội nghị Trung ương 21 (7/1973)",
+          D: "Hội nghị Bộ Chính trị (10/1974)"
+        },
+        answer: "B",
+        note: "Keyword: giải phóng Sài Gòn trước mùa mưa 1975 -> Hội nghị Bộ Chính trị 3/1975."
+      },
+      {
+        id: "Câu 166",
+        group: "10 câu dễ nhầm",
+        question: "Giai đoạn 1954 – 1957 miền Bắc tiến hành khôi phục kinh tế, trong đó trọng tâm là:",
+        options: {
+          A: "Xây dựng các nhà máy, xí nghiệp",
+          B: "Phục hồi các nhà máy đã bị tàn phá bởi chiến tranh",
+          C: "Tiến hành tăng gia sản xuất",
+          D: "Cải cách ruộng đất"
+        },
+        answer: "D",
+        note: "1954–1957 ở miền Bắc: trọng tâm khôi phục nông nghiệp gắn với hoàn thành Cải cách ruộng đất."
+      },
+      {
+        id: "Câu 211",
+        group: "10 câu dễ nhầm",
+        question: "Phương châm: “Việt Nam muốn là bạn với tất cả các nước trong cộng đồng thế giới phấn đấu vì hòa bình, độc lập và phát triển”, được Đảng đưa ra tại Đại hội nào?",
+        options: { A: "Đại hội VIII (1996)", B: "Đại hội VII (1991)", C: "Đại hội IX (2001)", D: "Đại hội VI (1986)" },
+        answer: "B",
+        note: "Keyword Đại hội VII (1991): 'muốn là bạn' (khác với 'là bạn, đối tác tin cậy' của Đại hội XI)."
+      },
+      {
+        id: "Câu 239",
+        group: "10 câu dễ nhầm",
+        question: "Vai trò quyết định nhất của hậu phương Miền Bắc trong cuộc kháng chiến chống đế quốc Mỹ được thể hiện:",
+        options: {
+          A: "Trực tiếp tiến hành cuộc cách mạng, làm hậu phương cho miền Nam",
+          B: "Cơ quan đầu não, bộ chỉ huy ở đó và là hậu phương cho cả 2 miền",
+          C: "Là hậu phương chiến lược, trực tiếp chiến đấu cùng miền Nam",
+          D: "Củng cố xây dựng lực lượng để viện trợ cho miền Nam"
+        },
+        answer: "D",
+        note: "Sát nghĩa hậu phương chi viện sức người, sức của cho tiền tuyến miền Nam."
+      },
+      {
+        id: "Câu 347",
+        group: "10 câu dễ nhầm",
+        question: "Nhằm đẩy mạnh thực hiện khẩu hiệu “người cày có ruộng”, tháng 11/1953 Hội nghị Ban Chấp hành Trung ương lần thứ 5 đã thông qua văn kiện nào?",
+        options: {
+          A: "Cương lĩnh ruộng đất",
+          B: "Cương lĩnh chính trị",
+          C: "Chỉ thị giảm tức",
+          D: "Tình hình trước mắt và nhiệm vụ cải cách ruộng đất"
+        },
+        answer: "A",
+        note: "Keyword Hội nghị TW 5 (11/1953): Cương lĩnh ruộng đất."
+      },
+
+      // === PHẦN 2: 5 CÂU RIÊNG CỦA BỘ 334 ===
+      {
+        id: "334 #92",
+        group: "5 câu riêng bộ 334",
+        question: "Chọn phương án trả lời không chính xác. Là văn bản xác định đường lối, chủ trương, định hướng cho sự phát triển của đất nước trong khoảng thời kỳ nhất định thì được gọi là:",
+        options: { A: "Cương lĩnh", B: "Luận cương", C: "Chính cương", D: "Sách lược" },
+        answer: "D",
+        note: "Cương lĩnh, Luận cương, Chính cương đều là văn kiện định hướng đường lối; Sách lược là biện pháp cụ thể từng lúc."
+      },
+      {
+        id: "334 #168",
+        group: "5 câu riêng bộ 334",
+        question: "“Xẻ dọc Trường Sơn đi cứu nước / Mà lòng phơi phới dậy tương lai” Là câu thơ nói về giai đoạn nào của đất nước?",
+        options: {
+          A: "Kháng chiến chống Pháp",
+          B: "Chiến tranh biên giới phía Tây Nam",
+          C: "Kháng chiến chống đế quốc Mỹ",
+          D: "Chiến tranh biên giới phía Bắc"
+        },
+        answer: "C",
+        note: "Đường Trường Sơn gắn với cuộc kháng chiến chống đế quốc Mỹ."
+      },
+      {
+        id: "334 #218",
+        group: "5 câu riêng bộ 334",
+        question: "Chọn phương án trả lời chưa chính xác. Nguyên nhân nào khiến Pháp và Tưởng bắt tay nhau và ký bản hiệp ước Hoa - Pháp (28/2/1946):",
+        options: {
+          A: "Tưởng muốn rút quân về nước để đối phó với nội chiến trong nước",
+          B: "Pháp muốn kéo quân ra Bắc thay thế 20 vạn quân Tưởng",
+          C: "Pháp muốn kết thúc chiến tranh một cách nhanh chóng",
+          D: "Pháp và Tưởng đang cần hợp tác để đối phó với 1 kẻ thù chung"
+        },
+        answer: "D",
+        note: "Pháp và Tưởng ký hiệp ước để trao đổi lợi ích rút quân/thay quân, không phải vì có 1 kẻ thù chung."
+      },
+      {
+        id: "334 #306",
+        group: "5 câu riêng bộ 334",
+        question: "Chọn phương án trả lời đúng. Một trong những yếu tố thể hiện sự sáng tạo khi vận dụng quan điểm của học thuyết Mác – Lênin của Nguyễn Ái Quốc là:",
+        options: {
+          A: "Luôn khẳng định giai cấp vô sản nước ta đã trưởng thành và đủ sức lãnh đạo cách mạng.",
+          B: "Thắng lợi của cách mạng tháng Tám 1945 là kết quả tất yếu của cuộc đấu tranh dân tộc và đấu tranh giai cấp ở Việt Nam.",
+          C: "Sự ra đời của Đảng Cộng sản Việt Nam là sản phẩm của sự kết hợp chủ nghĩa Mác - Lênin với phong trào công nhân và phong trào yêu nước",
+          D: "Khẳng định thắng lợi của cách mạng Việt Nam thể hiện ý chí, sức mạnh đoàn kết của một dân tộc luôn khát khao độc lập"
+        },
+        answer: "C",
+        note: "Điểm sáng tạo thêm yếu tố 'phong trào yêu nước' so với quy luật chung của Lênin."
+      },
+      {
+        id: "334 #325",
+        group: "5 câu riêng bộ 334",
+        question: "Bổ sung những cụm từ còn thiếu. Đại hội XI (2011) của Đảng định hướng: \"Phát triển kinh tế là nhiệm vụ ……, thực hiện công nghiệp hóa, hiện đại hóa đất nước gắn với phát triển .….. bảo vệ tài nguyên môi trường\"",
+        options: {
+          A: "trọng tâm/ kinh tế hàng hoá",
+          B: "trung tâm/ kinh tế tri thức",
+          C: "chính/ kinh tế nhiều thành phần",
+          D: "trọng điểm/ kinh tế thị trường định hướng XHCN"
+        },
+        answer: "B",
+        note: "Keyword Đại hội XI: nhiệm vụ trung tâm, kinh tế tri thức."
+      },
+
+      // === PHẦN 3: BẢNG NHẬN DIỆN HỘI NGHỊ / NGHỊ QUYẾT & ĐẠI HỘI (15 CÂU) ===
+      {
+        id: "Nhận diện 1",
+        group: "Hội nghị / Nghị quyết",
+        question: "Văn kiện nào xác định: “Tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản”?",
+        options: {
+          A: "Luận cương chính trị (10/1930)",
+          B: "Cương lĩnh chính trị đầu tiên (2/1930)",
+          C: "Nghị quyết Đại hội I (3/1935)",
+          D: "Chính cương Đảng Lao động (2/1951)"
+        },
+        answer: "B",
+        note: "Keyword: Tư sản dân quyền, thổ địa cách mạng -> Cương lĩnh 2/1930."
+      },
+      {
+        id: "Nhận diện 2",
+        group: "Hội nghị / Nghị quyết",
+        question: "Văn kiện nào đổi tên Đảng thành Đảng Cộng sản Đông Dương và còn nặng về đấu tranh giai cấp, chưa thấy rõ mâu thuẫn dân tộc?",
+        options: {
+          A: "Cương lĩnh chính trị đầu tiên (2/1930)",
+          B: "Luận cương chính trị (10/1930)",
+          C: "Hội nghị Trung ương 7/1936",
+          D: "Hội nghị Trung ương 11/1939"
+        },
+        answer: "B",
+        note: "Keyword: Đảng Cộng sản Đông Dương, nặng đấu tranh giai cấp -> Luận cương 10/1930."
+      },
+      {
+        id: "Nhận diện 3",
+        group: "Hội nghị / Nghị quyết",
+        question: "Hội nghị nào chủ trương chuyển sang đấu tranh công khai, hợp pháp đòi tự do, dân sinh, dân chủ, cơm áo, hòa bình?",
+        options: {
+          A: "Hội nghị Trung ương 7/1936",
+          B: "Hội nghị Trung ương 11/1939",
+          C: "Hội nghị Trung ương 11/1940",
+          D: "Hội nghị Trung ương 05/1941"
+        },
+        answer: "A",
+        note: "Keyword: đấu tranh công khai, dân sinh dân chủ -> Hội nghị TW 7/1936."
+      },
+      {
+        id: "Nhận diện 4",
+        group: "Hội nghị / Nghị quyết",
+        question: "Hội nghị nào đánh dấu bước chuyển hướng quan trọng, quyết định tạm gác khẩu hiệu cách mạng ruộng đất?",
+        options: {
+          A: "Hội nghị Trung ương 7/1936",
+          B: "Hội nghị Trung ương 11/1939",
+          C: "Hội nghị Trung ương 11/1940",
+          D: "Hội nghị Trung ương 05/1941"
+        },
+        answer: "B",
+        note: "Keyword: Bước chuyển hướng, tạm gác ruộng đất -> Hội nghị TW 11/1939."
+      },
+      {
+        id: "Nhận diện 5",
+        group: "Hội nghị / Nghị quyết",
+        question: "Hội nghị nào xác định kẻ thù trước mắt là Pháp - Nhật và quyết định giữ lại bộ phận lực lượng ở Bắc Sơn, Nam Kỳ?",
+        options: {
+          A: "Hội nghị Trung ương 11/1939",
+          B: "Hội nghị Trung ương 11/1940",
+          C: "Hội nghị Trung ương 05/1941",
+          D: "Chỉ thị 12/3/1945"
+        },
+        answer: "B",
+        note: "Keyword: Chống Pháp - Nhật, giữ lực lượng Bắc Sơn -> Hội nghị TW 11/1940."
+      },
+      {
+        id: "Nhận diện 6",
+        group: "Hội nghị / Nghị quyết",
+        question: "Hội nghị nào hoàn chỉnh chuyển hướng chỉ đạo chiến lược, giải quyết vấn đề dân tộc trong khuôn khổ từng nước Đông Dương?",
+        options: {
+          A: "Hội nghị Trung ương 11/1939",
+          B: "Hội nghị Trung ương 11/1940",
+          C: "Hội nghị Trung ương 05/1941",
+          D: "Hội nghị toàn quốc 8/1945"
+        },
+        answer: "C",
+        note: "Keyword: Hoàn chỉnh chuyển hướng, từng nước Đông Dương -> Hội nghị TW 05/1941."
+      },
+      {
+        id: "Nhận diện 7",
+        group: "Hội nghị / Nghị quyết",
+        question: "Văn kiện nào xác định kẻ thù chính duy nhất lúc bấy giờ là phát xít Nhật và phát động cao trào kháng Nhật cứu nước?",
+        options: {
+          A: "Hội nghị Trung ương 05/1941",
+          B: "Chỉ thị 'Nhật, Pháp bắn nhau và hành động của chúng ta' (12/3/1945)",
+          C: "Hội nghị Trung ương 11/1940",
+          D: "Quân lệnh số 1 (8/1945)"
+        },
+        answer: "B",
+        note: "Keyword: Nhật Pháp bắn nhau, kẻ thù phát xít Nhật -> Chỉ thị 12/3/1945."
+      },
+      {
+        id: "Nhận diện 8",
+        group: "Hội nghị / Nghị quyết",
+        question: "Nghị quyết nào khẳng định con đường cách mạng miền Nam phải sử dụng bạo lực cách mạng, mở đường cho phong trào Đồng khởi?",
+        options: {
+          A: "Nghị quyết Trung ương 15 (1/1959)",
+          B: "Nghị quyết Trung ương 21 (7/1973)",
+          C: "Nghị quyết Đại hội III (9/1960)",
+          D: "Hội nghị Bộ Chính trị (3/1975)"
+        },
+        answer: "A",
+        note: "Keyword: Bạo lực cách mạng, mở đường Đồng khởi -> NQ TW 15 (1/1959)."
+      },
+      // === PHẦN 3B: TẤT CẢ CÁC CÂU ĐẠI HỘI ĐẢNG NẰM TRONG ĐÁP ÁN (13 CÂU CÒN LẠI) ===
+      {
+        id: "Câu 7",
+        group: "Đại hội Đảng",
+        question: "Được đánh giá \"vẫn chưa đề ra một chủ trương chiến lược phù hợp với thực tiễn cách mạng Việt Nam\", đó là Nghị quyết nào?",
+        options: { A: "Nghị quyết Đại hội I (1935)", B: "Nghị quyết tháng 7/1936", C: "Luận cương tháng 10/1930", D: "Nghị quyết tháng 11/1939" },
+        answer: "A",
+        note: "Keyword Đại hội I (1935): chưa đề ra chủ trương chiến lược phù hợp thực tiễn."
+      },
+      {
+        id: "Câu 294",
+        group: "Đại hội Đảng",
+        question: "“Đại hội này là Đại hội xây dựng chủ nghĩa xã hội ở miền Bắc và đấu tranh hòa bình thống nhất nước nhà” là nội dung của Đại hội đại biểu lần thứ mấy của Đảng?",
+        options: { A: "Đại hội III (1960)", B: "Đại hội IV (1976)", C: "Đại hội V (1982)", D: "Đại hội VI (1986)" },
+        answer: "A",
+        note: "Keyword Đại hội III (1960): xây dựng CNXH miền Bắc + thống nhất nước nhà."
+      },
+      {
+        id: "Câu 78",
+        group: "Đại hội Đảng",
+        question: "Được đánh giá là Đại hội khởi xướng đường lối đổi mới toàn diện, đánh dấu bước ngoặc phát triển mới trong thời kỳ quá độ lên chủ nghĩa xã hội, đó là kỳ Đại hội lần thứ mấy của Đảng?",
+        options: { A: "Đại hội lần thứ IV (1976)", B: "Đại hội lần thứ III (1960)", C: "Đại hội lần thứ V (1982)", D: "Đại hội lần thứ VI (1986)" },
+        answer: "D",
+        note: "Keyword Đại hội VI (1986): khởi xướng đường lối đổi mới toàn diện."
+      },
+      {
+        id: "Câu 133",
+        group: "Đại hội Đảng",
+        question: "Đại hội nào của Đảng đã nghiêm khắc chỉ ra những sai lầm trong nhận thức và chủ trương công nghiệp hóa thời kỳ trước đổi mới?",
+        options: { A: "Đại hội lần thứ IV (1976)", B: "Đại hội lần thứ VI (1986)", C: "Đại hội lần thứ III (1960)", D: "Đại hội lần thứ V (1982)" },
+        answer: "B",
+        note: "Keyword Đại hội VI (1986): chỉ ra sai lầm CNH trước đổi mới."
+      },
+      {
+        id: "Câu 228",
+        group: "Đại hội Đảng",
+        question: "Tinh thần “nhìn thẳng vào sự thật, đánh giá đúng sự thật, nói rõ sự thật” được nêu ra tại kỳ Đại hội Đảng nào?",
+        options: { A: "Đại hội lần thứ III (1960)", B: "Đại hội lần thứ V (1982)", C: "Đại hội lần thứ IV (1976)", D: "Đại hội lần thứ VI (1986)" },
+        answer: "D",
+        note: "Keyword Đại hội VI (1986): nhìn thẳng sự thật (không có mốc 2011–2015)."
+      },
+      {
+        id: "Câu 207",
+        group: "Đại hội Đảng",
+        question: "Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên chủ nghĩa xã hội được Đảng thông qua tại Đại hội nào?",
+        options: { A: "Đại hội VIII (1996)", B: "Đại hội IX (2001)", C: "Đại hội VII (1991)", D: "Đại hội VI (1986)" },
+        answer: "C",
+        note: "Keyword Đại hội VII (1991): Cương lĩnh 1991 (không có 'bổ sung và phát triển')."
+      },
+      {
+        id: "Câu 349",
+        group: "Đại hội Đảng",
+        question: "Nội dung: “Đảng Cộng sản Việt Nam là sản phẩm của sự kết hợp chủ nghĩa Mác-Lênin với phong trào công nhân và phong trào yêu nước của nhân dân Việt Nam”, được khẳng định tại:",
+        options: { A: "Đại hội VII (1991)", B: "Đại hội VI (1986)", C: "Đại hội VIII (1996)", D: "Đại hội IX (2001)" },
+        answer: "A",
+        note: "Keyword Đại hội VII (1991): kết hợp Mác-Lênin + công nhân + yêu nước."
+      },
+      {
+        id: "Câu 58",
+        group: "Đại hội Đảng",
+        question: "Đặc trưng tổng quát về mục tiêu xây dựng chủ nghĩa xã hội ở Việt Nam là: “Dân giàu, nước mạnh, xã hội công bằng, văn minh” được bổ sung ở kỳ Đại hội Đảng lần thứ mấy?",
+        options: { A: "Đại hội lần thứ VIII (1996)", B: "Đại hội lần thứ VI (1986)", C: "Đại hội lần thứ V (1982)", D: "Đại hội lần thứ VII (1991)" },
+        answer: "A",
+        note: "Keyword Đại hội VIII (1996): Dân giàu, nước mạnh, xã hội công bằng, văn minh."
+      },
+      {
+        id: "Câu 86",
+        group: "Đại hội Đảng",
+        question: "Đại hội nào của Đảng đã thông qua văn kiện: “Chiến lược phát triển kinh tế xã hội 2001-2010”?",
+        options: { A: "Đại hội VIII (1996)", B: "Đại hội IX (2001)", C: "Đại hội VI (1986)", D: "Đại hội VII (1991)" },
+        answer: "B",
+        note: "Keyword Đại hội IX (2001): Chiến lược 2001–2010."
+      },
+      {
+        id: "Câu 164",
+        group: "Đại hội Đảng",
+        question: "Cương lĩnh xây dựng đất nước trong thời kỳ quá độ lên chủ nghĩa xã hội (bổ sung và phát triển) được đưa ra tại Đại hội lần thứ mấy của Đảng?",
+        options: { A: "Đại hội VIII (1996)", B: "Đại hội VII (1991)", C: "Đại hội XI (2011)", D: "Đại hội VI (1986)" },
+        answer: "C",
+        note: "Keyword Đại hội XI (2011): Cương lĩnh (bổ sung và phát triển)."
+      },
+      {
+        id: "Câu 296",
+        group: "Đại hội Đảng",
+        question: "Đại hội nào của Đảng đề ra phương châm: “Việt Nam là bạn, là đối tác tin cậy và thành viên có trách nhiệm trong cộng đồng quốc tế”?",
+        options: { A: "Đại hội VI (1986)", B: "Đại hội VIII (1996)", C: "Đại hội VII (1991)", D: "Đại hội XI (2011)" },
+        answer: "D",
+        note: "Keyword Đại hội XI (2011): là bạn, đối tác tin cậy, thành viên có trách nhiệm."
+      },
+      {
+        id: "Câu 23",
+        group: "Đại hội Đảng",
+        question: "Xuất phát từ bài học kinh nghiệm trong giai đoạn 2011 – 2015, Đảng nhận định cần “Nhìn thẳng vào sự thật, đánh giá đúng sự thật, nói rõ sự thật, bám sát thực tiễn đất nước và thế giới”. Kinh nghiệm này được đưa ra từ Đại hội nào của Đảng?",
+        options: { A: "Đại hội lần thứ X", B: "Đại hội lần thứ VIII", C: "Đại hội lần thứ XI", D: "Đại hội lần thứ XII" },
+        answer: "D",
+        note: "Keyword Đại hội XII: kinh nghiệm 2011–2015 + bám sát thực tiễn đất nước và thế giới."
+      },
+      {
+        id: "Câu 197",
+        group: "Đại hội Đảng",
+        question: "Đại hội nào của Đảng được đánh giá là “Đại hội đoàn kết - dân chủ - kỷ cương - đổi mới”?",
+        options: { A: "Đại hội lần thứ XII", B: "Đại hội lần thứ VIII", C: "Đại hội lần thứ X", D: "Đại hội lần thứ V" },
+        answer: "A",
+        note: "Keyword Đại hội XII: đoàn kết - dân chủ - kỷ cương - đổi mới."
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+    const $ = (id) => document.getElementById(id);
+
+    let state = {
+      list: [],
+      index: 0,
+      answers: {},     // idx -> chosen origKey
+      orders: {},      // idx -> ['A','B','C','D']
+      shuffleQ: false,
+      shuffleA: true,
+      lastTapTime: 0,
+      lastTapIdx: -1
+    };
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function startQuiz(sourceList) {
+      state.list = state.shuffleQ ? shuffle(sourceList) : sourceList.slice();
+      state.index = 0;
+      state.answers = {};
+      state.orders = {};
+      $("summaryCard").style.display = "none";
+      $("qCard").style.display = "block";
+      render();
+    }
+
+    function getOrder(idx) {
+      if (!state.orders[idx]) {
+        state.orders[idx] = state.shuffleA ? shuffle(LETTERS) : LETTERS.slice();
+      }
+      return state.orders[idx];
+    }
+
+    function getStats() {
+      let answered = 0, correct = 0;
+      state.list.forEach((q, i) => {
+        if (state.answers[i]) {
+          answered++;
+          if (state.answers[i] === q.answer) correct++;
+        }
+      });
+      return { answered, correct, total: state.list.length };
+    }
+
+    function render() {
+      const q = state.list[state.index];
+      const order = getOrder(state.index);
+      const chosen = state.answers[state.index];
+      const locked = Boolean(chosen);
+      const st = getStats();
+
+      $("scorePill").textContent = `Đúng: ${st.correct} / ${st.answered}`;
+      $("progressTag").textContent = `Câu ${state.index + 1} / ${st.total}`;
+      $("qBadge").textContent = q.id;
+      $("qGroup").textContent = q.group;
+      $("qText").textContent = q.question;
+
+      const wrap = $("qOpts");
+      wrap.innerHTML = "";
+      order.forEach((origKey, i) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        if (locked) btn.classList.add("locked");
+        if (locked) {
+          if (origKey === q.answer) btn.classList.add("correct");
+          else if (chosen === origKey) btn.classList.add("wrong");
+        }
+        btn.innerHTML = `<span class="opt-letter">${LETTERS[i]}</span><span>${q.options[origKey]}</span>`;
+        btn.addEventListener("click", (e) => {
+          if (!locked) {
+            e.stopPropagation();
+            state.answers[state.index] = origKey;
+            if (origKey === q.answer) {
+              state.lastTapTime = Date.now();
+              state.lastTapIdx = state.index;
+            }
+            render();
+          }
+        });
+        wrap.appendChild(btn);
+      });
+
+      if (locked && q.note) {
+        $("qNote").textContent = "Ghi nhớ: " + q.note;
+        $("qNote").style.display = "block";
+      } else {
+        $("qNote").style.display = "none";
+      }
+
+      $("prevBtn").disabled = state.index === 0;
+      $("nextBtn").textContent = state.index === state.list.length - 1 ? "Xem kết quả ✓" : "Câu tiếp →";
+
+      const wrongCount = st.answered - st.correct;
+      $("btnRetryWrong").style.display = wrongCount > 0 ? "inline-flex" : "none";
+
+      // Dots
+      const grid = $("dotsGrid");
+      grid.innerHTML = "";
+      state.list.forEach((item, i) => {
+        const d = document.createElement("button");
+        d.className = "dot-btn";
+        if (i === state.index) d.classList.add("current");
+        if (state.answers[i]) {
+          d.classList.add(state.answers[i] === item.answer ? "ok" : "err");
+        }
+        d.textContent = i + 1;
+        d.addEventListener("click", () => {
+          $("summaryCard").style.display = "none";
+          $("qCard").style.display = "block";
+          state.index = i;
+          render();
+        });
+        grid.appendChild(d);
+      });
+    }
+
+    function showSummary() {
+      const st = getStats();
+      $("qCard").style.display = "none";
+      $("summaryCard").style.display = "block";
+      $("finalScore").textContent = `${st.correct} / ${st.total}`;
+      const wrongCount = st.total - st.correct;
+      $("finalMsg").textContent =
+        wrongCount === 0
+          ? "Xuất sắc! Bạn đã đúng toàn bộ các câu dễ nhầm và bảng nhận diện."
+          : `Bạn còn ${wrongCount} câu chưa đúng hoặc bỏ trống.`;
+      $("sumRetryWrong").style.display = wrongCount > 0 ? "inline-flex" : "none";
+    }
+
+    function goNext() {
+      if (state.index < state.list.length - 1) {
+        state.index++;
+        render();
+      } else {
+        showSummary();
+      }
+    }
+
+    function retryWrongOnly() {
+      const wrongs = state.list.filter((q, i) => state.answers[i] !== q.answer);
+      if (wrongs.length > 0) startQuiz(wrongs);
+    }
+
+    $("prevBtn").addEventListener("click", () => {
+      if (state.index > 0) {
+        state.index--;
+        render();
+      }
+    });
+    $("nextBtn").addEventListener("click", goNext);
+    $("btnRestart").addEventListener("click", () => startQuiz(RAW_QUESTIONS));
+    $("sumRestart").addEventListener("click", () => startQuiz(RAW_QUESTIONS));
+    $("btnRetryWrong").addEventListener("click", retryWrongOnly);
+    $("sumRetryWrong").addEventListener("click", retryWrongOnly);
+
+    $("optShuffleQ").addEventListener("change", (e) => {
+      state.shuffleQ = e.target.checked;
+      startQuiz(RAW_QUESTIONS);
+    });
+    $("optShuffleA").addEventListener("change", (e) => {
+      state.shuffleA = e.target.checked;
+      state.orders = {};
+      render();
+    });
+
+    $("qCard").addEventListener("click", (e) => {
+      if (e.target.closest("button:not(.opt-btn), input, label")) return;
+      const q = state.list[state.index];
+      if (!q || state.answers[state.index] !== q.answer) return;
+      const now = Date.now();
+      if (state.lastTapIdx === state.index && now - state.lastTapTime <= 400) {
+        state.lastTapTime = 0;
+        goNext();
+      } else {
+        state.lastTapTime = now;
+        state.lastTapIdx = state.index;
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if ($("qCard").style.display === "none") return;
+      const q = state.list[state.index];
+      if (!q) return;
+      const key = e.key.toLowerCase();
+      if (e.key === "Enter") {
+        const active = document.activeElement;
+        if (active && active.tagName === "BUTTON" && !active.classList.contains("opt-btn")) return;
+        if (state.answers[state.index]) {
+          e.preventDefault();
+          goNext();
+        }
+      } else if (e.key === "ArrowLeft" && state.index > 0) {
+        state.index--;
+        render();
+      } else if (e.key === "ArrowRight" && state.index < state.list.length - 1) {
+        state.index++;
+        render();
+      } else {
+        const map = { "1": 0, "2": 1, "3": 2, "4": 3, a: 0, b: 1, c: 2, d: 3 };
+        if (key in map && !state.answers[state.index]) {
+          const origKey = getOrder(state.index)[map[key]];
+          if (origKey) {
+            state.answers[state.index] = origKey;
+            render();
+          }
+        }
+      }
+    });
+
+    $("themeBtn").addEventListener("click", () => {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+      $("themeBtn").textContent = dark ? "🌙" : "☀️";
+    });
+
+    startQuiz(RAW_QUESTIONS);
+  </script>
+</body>
+</html>

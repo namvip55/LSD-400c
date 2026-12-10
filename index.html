@@ -69,6 +69,7 @@
               <button class="btn btn-primary" id="btnQuickPractice">Bắt đầu ôn tập ngay</button>
               <button class="btn btn-secondary" id="btnQuickUnanswered">Làm câu chưa làm</button>
               <button class="btn btn-outline" id="btnQuickExam">Thi thử 40 câu</button>
+              <button class="btn btn-outline" id="btnQuickForgettable">Kiểm tra 36 câu hay quên</button>
             </div>
           </div>
           <div class="progress-ring-card">
@@ -133,6 +134,7 @@
               <span>Nguồn câu hỏi:</span>
               <select id="practiceSource">
                 <option value="all">Tất cả 400 câu</option>
+                <option value="forgettable">Bài kiểm tra hay quên (36 câu)</option>
                 <option value="unanswered">Chưa làm</option>
                 <option value="wrong">Các câu làm sai</option>
                 <option value="bookmarked">Các câu đánh dấu</option>
@@ -262,6 +264,7 @@
               <span>Phạm vi câu hỏi</span>
               <select id="examPool">
                 <option value="all">Ngẫu nhiên trong 400 câu</option>
+                <option value="forgettable">Bài kiểm tra hay quên (36 câu)</option>
                 <option value="wrong">Ưu tiên câu đã làm sai</option>
                 <option value="bookmarked">Từ các câu đã đánh dấu</option>
               </select>

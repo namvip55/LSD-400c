@@ -3,6 +3,7 @@ const path = require("path");
 const { redisCmd, verifyToken } = require("./_redis");
 
 let cachedQuestions = null;
+let cachedForgettable = null;
 
 function loadQuestions() {
   if (!cachedQuestions) {
@@ -10,6 +11,14 @@ function loadQuestions() {
     cachedQuestions = JSON.parse(fs.readFileSync(filePath, "utf8"));
   }
   return cachedQuestions;
+}
+
+function loadForgettable() {
+  if (!cachedForgettable) {
+    const filePath = path.join(__dirname, "_forgettable.json");
+    cachedForgettable = JSON.parse(fs.readFileSync(filePath, "utf8"));
+  }
+  return cachedForgettable;
 }
 
 module.exports = async function handler(req, res) {
@@ -38,8 +47,9 @@ module.exports = async function handler(req, res) {
     }
 
     const questions = loadQuestions();
+    const forgettableQuestions = loadForgettable();
     res.setHeader("Cache-Control", "no-store");
-    return res.status(200).json({ ok: true, questions });
+    return res.status(200).json({ ok: true, questions, forgettableQuestions });
   } catch (err) {
     console.error("questions error:", err);
     return res.status(500).json({ ok: false, error: "Không thể tải danh sách câu hỏi." });
